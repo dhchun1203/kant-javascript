@@ -92,6 +92,58 @@ switch (day) {
 // 삼항 연산자
 console.clear();
 
+const age2 = 21;
+
+const label = age2 >= 20 ? "성인" : "미성년";
+console.log(label);
+
+// 논리 연산자
+const isMember = true,
+  hasCoupon = false;
+
+console.log(isMember && hasCoupon); // AND false
+console.log(isMember || hasCoupon); // OR true
+console.log(!isMember); // NOT false
+
+// 반복문
+/**
+for (초기시작값; 종료조건; 증감){
+    // 반복 로직
+}
+*/
+
+let a = 1;
+// a++; // a = a + 1;
+// ++a; // a = a + 1;
+console.log(a++); // 1
+console.log(a); // 2
+
+let b = 1;
+console.log(++b); // 2
+console.log(--b); // 1
+
+// a--; // a = a - 1;
+// --a; // a = a - 1;
+
+// i : 0, 1, 2, 3, 4
+// 5회 반복
+for (let i = 0; i < 5; i++) {
+  console.log(`${i + 1} 번째 반복`);
+}
+
+// while (조건)  <= 조건이 true 인 동안 계속 반복
+let amount = 1000;
+let months = 0;
+
+while (amount < 10000) {
+  amount = amount * 1.1;
+  //months++;
+
+  if (++months === 12) break;
+}
+
+console.log(`${months}개월 뒤에 ${Math.round(amount)}원이 됩니다.`);
+
 // 배열에서 값을 하나씩
 const fruits = ["사과", "바나나", "귤"];
 for (const fruit of fruits) {
@@ -100,27 +152,29 @@ for (const fruit of fruits) {
 
 const score3 = [72, 95, 88, 64, 91];
 let sum = 0;
-let max = score3[0];
+let max = score3[0]; // 72
 
 for (const s of score3) {
-  sum += s;
-  if (s > max) max = 5;
+  sum += s; // sum = sum + s;
+  if (s > max) max = s;
 }
-
-console.log(`평균 ${sum / score3.length}, 최고 점수 ${max}`);
+console.log(`평균 ${sum / score3.length}, 최고 ${max}`);
+// 평균 (), 최고 ()
 
 console.clear();
 // break, continue
 for (let i = 0; i < 10; i++) {
-  if (i % 2 === 0) continue;
+  if (i % 2 === 0) continue; // 짝수는 건너뛴다.
   if (i > 7) break;
+
   console.log(i);
 }
 
-console.clear();
+// 구구단 for 2번 반복 1단 ~ 9단
 for (let dan = 1; dan < 10; dan++) {
-  console.log(`${dan} 단 =====================`);
-  for (let num = 1; num < 10; num++) {
-    console.log(`${dan} X ${num} = ${dan * num}`);
+  let line = "";
+  for (let n = 1; n <= 9; n++) {
+    line += `${dan}x${n}=${dan * n}  `;
   }
+  console.log(line);
 }
