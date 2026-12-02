@@ -6,16 +6,17 @@
     <title>Document</title>
   </head>
   <body>
-    <!-- onclick 클릭 할 때 호출되는 이벤트, alert() 경고창 띄우기 -->
-    <button onclick="alert('hello')">hello</button>
+    <!-- onclick 클릭 할 때 마다 호출되는 이벤트, alert() 경고창 띄우기 -->
+    <button onclick="alert('Hello World')">헬로</button>
+
     <p id="msg">클릭하기 전</p>
-    <button id="btn">클릭 me</button>
+    <button id="btn">클릭미</button>
     <script>
+      // 주석
       const btn = document.querySelector("#btn");
-      const msg = document.querySelector("#msg");
       btn.addEventListener("click", () => {
         alert("클릭");
-        msg.textContent = "클릭했습니다.";
+        document.querySelector("#msg").textContent = "클릭했습니다.";
       });
     </script>
   </body>
